@@ -1,0 +1,2 @@
+# scrapping
+finding metal junk
