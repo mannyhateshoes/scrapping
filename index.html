@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5ee">
+    <link rel="icon" href="data:,">
+    <title>ScrapScout — Find useful scrap nearby</title>
+    <meta name="description" content="Find reusable metal, materials, and unwanted items near you.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ScrapScout home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>scrap<span class="brand-light">scout</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="active" href="#listings">Explore</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <button class="button button-dark top-post" type="button" data-open-form>＋ <span>Post a find</span></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> GOOD MATERIALS, NEW PURPOSE</div>
+          <h1>One person's scrap<br>is <span>your next find.</span></h1>
+          <p>Discover metal, materials, and useful stuff people are clearing out. Give good things another life.</p>
+          <a class="hero-link" href="#listings">Explore what's out there <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="scrap-shape shape-one"></div>
+          <div class="scrap-shape shape-two"></div>
+          <div class="scrap-shape shape-three"></div>
+          <div class="hero-sticker"><span>♻</span><br>LESS WASTE<br>MORE WORTH</div>
+          <span class="spark spark-one">✳</span>
+          <span class="spark spark-two">✳</span>
+        </div>
+        <div class="hero-note"><span class="note-icon">↗</span> FROM LEFTOVER TO FOUND</div>
+      </section>
+
+      <section class="browse-section" id="listings">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow muted-eyebrow">THE GOOD STUFF</div>
+            <h2>Find your next <span>project.</span></h2>
+          </div>
+          <p id="results-count" class="results-count" aria-live="polite"></p>
+        </div>
+
+        <div class="search-panel">
+          <label class="search-field">
+            <span class="field-icon" aria-hidden="true">⌕</span>
+            <span class="sr-only">Search materials or items</span>
+            <input id="search-input" type="search" placeholder="Try “brass”, “copper pipe”, “old tools”…">
+          </label>
+          <label class="location-field">
+            <span class="field-icon" aria-hidden="true">⌖</span>
+            <span class="sr-only">Filter by location</span>
+            <input id="location-input" type="search" placeholder="Town or postcode">
+          </label>
+          <button class="button button-lime search-button" id="search-button" type="button">Search finds <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="revenue-note"><span class="revenue-icon" aria-hidden="true">↗</span><p><strong>Free to list. Fair when it sells.</strong> ScrapScout keeps an 8% commission on completed paid sales. <span id="payment-status">Sandbox checkout activates after PayPal partner credentials are configured.</span></p></div>
+
+        <div class="browse-tools">
+          <div class="filters" role="group" aria-label="Filter by material">
+            <button class="filter-chip selected" type="button" data-category="all">Everything <span>✳</span></button>
+            <button class="filter-chip" type="button" data-category="metal">Metal</button>
+            <button class="filter-chip" type="button" data-category="brass">Brass</button>
+            <button class="filter-chip" type="button" data-category="copper">Copper</button>
+            <button class="filter-chip" type="button" data-category="steel">Steel &amp; iron</button>
+            <button class="filter-chip" type="button" data-category="other">Other stuff</button>
+          </div>
+          <label class="sort-control">Sort:
+            <select id="sort-select" aria-label="Sort listings">
+              <option value="recent">Recently added</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="distance">Nearest first</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="listings-grid" id="listings-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>No finds just yet</h3>
+          <p>Try another search or clear a filter to see more listings.</p>
+          <button type="button" class="text-button" id="clear-filters">Clear filters</button>
+        </div>
+        <p class="demo-note">Sample listings are for display only and cannot be purchased. Community listings use secure PayPal checkout when enabled.</p>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro">
+          <div class="eyebrow">KEEP GOOD STUFF MOVING</div>
+          <h2>Scrap gets a<br><span>second chance.</span></h2>
+          <p>Find what you need, rescue what might be wasted, and pass on the things you don't need anymore.</p>
+        </div>
+        <div class="how-steps">
+          <article><span class="step-number">01</span><div><h3>Search nearby</h3><p>Look for metal, building materials, tools, appliances, and more.</p></div></article>
+          <article><span class="step-number">02</span><div><h3>Pay securely</h3><p>Buy paid finds through PayPal. Free finds can be collected by arrangement.</p></div></article>
+          <article><span class="step-number">03</span><div><h3>Give it a new life</h3><p>Collect your find, reuse it, and keep useful material out of landfill.</p></div></article>
+        </div>
+        <div class="how-mark" aria-hidden="true">↗</div>
+      </section>
+
+      <section class="callout">
+        <div><div class="eyebrow">GOT SOMETHING TO CLEAR?</div><h2>Don't bin it.<br><span>List it.</span></h2></div>
+        <p>That old radiator, leftover copper, or box of odd parts could be exactly what someone is looking for.</p>
+        <button class="button button-dark" type="button" data-open-form>Post a find <span aria-hidden="true">→</span></button>
+        <span class="callout-star" aria-hidden="true">✳</span>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">S</span><span>scrap<span class="brand-light">scout</span></span></a><span>Better finds. Less waste.</span><span>Always arrange collection safely.</span></footer>
+
+    <dialog id="listing-dialog" aria-labelledby="dialog-title">
+      <form id="listing-form" method="dialog">
+        <div class="dialog-heading">
+          <div><div class="eyebrow muted-eyebrow">PASS IT ON</div><h2 id="dialog-title">Post a <span>find.</span></h2></div>
+          <button class="close-button" type="button" aria-label="Close form" data-close-form>×</button>
+        </div>
+        <p class="form-intro">Tell people what you've got and where to find it.</p>
+        <label class="form-label">What is it?<input name="title" required maxlength="70" placeholder="e.g. Brass taps, set of 4"></label>
+        <div class="form-row">
+          <label class="form-label">Material
+            <select name="category" required>
+              <option value="metal">Metal / mixed</option><option value="brass">Brass</option>
+              <option value="copper">Copper</option><option value="steel">Steel &amp; iron</option><option value="other">Other stuff</option>
+            </select>
+          </label>
+          <label class="form-label">Price
+            <select name="priceType"><option value="Free">Free</option><option value="For sale">For sale</option></select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Price amount (£)<input name="price" type="number" min="0" step="0.01" placeholder="0.00"></label>
+          <label class="form-label">Town or postcode<input name="location" required maxlength="50" placeholder="e.g. Bristol"></label>
+        </div>
+        <p class="fee-estimate" id="fee-estimate">Paid sales have an 8% ScrapScout commission once payments are enabled.</p>
+        <label class="form-label">A few details<textarea name="description" rows="3" maxlength="220" placeholder="Condition, quantity, collection notes…"></textarea></label>
+        <label class="form-label">Your name<input name="seller" required maxlength="40" placeholder="Name"></label>
+        <div class="seller-connect">
+          <p id="seller-connect-copy">Connect a PayPal seller account before posting a paid listing.</p>
+          <button class="button button-outline" id="connect-paypal" type="button">Connect PayPal</button>
+        </div>
+        <p class="form-hint">Paid listings require PayPal seller onboarding. The 8% fee is split by PayPal at checkout. Don't include your full address or sensitive details.</p>
+        <div class="form-actions"><button class="button button-outline" type="button" data-close-form>Cancel</button><button class="button button-lime" type="submit">Add listing <span aria-hidden="true">→</span></button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

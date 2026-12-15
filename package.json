@@ -1,0 +1,13 @@
+{
+  "name": "scrapscout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A scrap reuse marketplace with PayPal Commerce Platform checkout",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
